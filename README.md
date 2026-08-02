@@ -1,10 +1,10 @@
-# Rosenheim Flight Radar – v0.1-prototype
+# Rosenheim Flight Radar – v0.2-prototype
 
 ## Was ist das?
 
-Dies ist ein einfacher, statischer Web-Prototyp für einen späteren Flugtracker auf einem Display am Fenster. Die Radarkarte zeigt Rosenheim als ungefähren Mittelpunkt und einen Radius von 50 Kilometern.
+Dies ist ein einfacher, statischer Web-Prototyp für einen späteren Flugtracker auf einem Display am Fenster. Die Radarkarte zeigt den sichtbaren Standortnamen „Zuhause“ und einen Radius von 50 Kilometern. Der Radar ist so ausgerichtet, dass Westen oben liegt.
 
-**Wichtig:** Version 0.1 verwendet ausschließlich erfundene, deutlich markierte Testdaten. Es werden keine echten Flugdaten abgerufen und keine Live-API verwendet. Die Koordinaten bezeichnen nur ungefähr die Rosenheimer Stadtmitte; eine genaue Privatadresse ist nicht enthalten.
+**Wichtig:** Version 0.2 verwendet ausschließlich erfundene, deutlich markierte Testdaten. Es werden keine echten Flugdaten abgerufen und keine Live-API verwendet. Die Koordinaten bezeichnen nur ungefähr die Rosenheimer Stadtmitte; eine genaue Privatadresse ist nicht enthalten.
 
 ## Website lokal öffnen
 

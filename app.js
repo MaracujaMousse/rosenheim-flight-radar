@@ -1,8 +1,8 @@
 "use strict";
 
 const defaults = {
-  projectName: "Rosenheim Flight Radar", version: "v0.1-prototype",
-  center: { name: "Rosenheim", latitude: 47.856, longitude: 12.128 },
+  projectName: "Rosenheim Flight Radar", version: "v0.2-prototype",
+  center: { name: "Zuhause", latitude: 47.856, longitude: 12.128 },
   radiusKm: 50, futureUpdateIntervalSeconds: 15, demoMode: true, accentColor: "#f7d54a"
 };
 
@@ -37,10 +37,12 @@ function renderAircraft() {
     button.type = "button";
     button.className = "aircraft";
     button.dataset.id = flight.id;
-    button.style.left = `${flight.x}%`;
-    button.style.top = `${flight.y}%`;
-    button.style.setProperty("--heading", `${flight.heading}deg`);
-    button.setAttribute("aria-label", `${flight.callsign}, ${flight.distance.toLocaleString("de-DE")} Kilometer von Rosenheim`);
+    // Westausrichtung: Die bisher nordorientierten Koordinaten werden um 90°
+    // im Uhrzeigersinn gedreht. Beschriftungen selbst bleiben aufrecht.
+    button.style.left = `${100 - flight.y}%`;
+    button.style.top = `${flight.x}%`;
+    button.style.setProperty("--heading", `${(flight.heading + 90) % 360}deg`);
+    button.setAttribute("aria-label", `${flight.callsign}, ${flight.distance.toLocaleString("de-DE")} Kilometer von Zuhause`);
     button.innerHTML = `<span class="plane" aria-hidden="true">✈</span><span class="label">${flight.callsign}</span>`;
     button.addEventListener("click", () => selectFlight(flight.id));
     layer.appendChild(button);
@@ -62,7 +64,7 @@ function selectFlight(id) {
   setText("origin-code", flight.originCode); setText("origin-name", flight.originName);
   setText("destination-code", flight.destinationCode); setText("destination-name", flight.destinationName);
   setText("model", flight.model); setText("registration", flight.registration);
-  setText("distance", `${flight.distance.toLocaleString("de-DE")} km zu Rosenheim`);
+  setText("distance", `${flight.distance.toLocaleString("de-DE")} km zu Zuhause`);
   setText("altitude", `${flight.altitude.toLocaleString("de-DE")} m`);
   setText("speed", `${flight.speed.toLocaleString("de-DE")} km/h`);
   const direction = `${flight.heading}° ${headingLabel(flight.heading)}`;

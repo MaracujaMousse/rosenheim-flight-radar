@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Rosenheim Flight Radar – statischer Prototyp mit Testdaten">
-  <title>Rosenheim Flight Radar · Demo</title>
+  <meta name="description" content="Zuhause Flight Radar – statischer Prototyp mit Testdaten">
+  <title>Zuhause Flight Radar · Demo</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>ROSENHEIM <span>RADAR</span></h1></div>
-    <div class="demo-badge">DEMO-MODUS · TESTDATEN</div>
+    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>ZUHAUSE <span>RADAR</span></h1></div>
   </header>
 
   <main class="layout">
-    <section class="radar-panel" aria-label="Stilisierte Radarkarte um Rosenheim">
-      <div class="panel-title"><span>RADARKARTE</span><span>50 KM AB ROSENHEIM</span></div>
+    <section class="radar-panel" aria-label="Stilisierte Radarkarte um Zuhause">
+      <div class="panel-title"><span>RADARKARTE</span><span>50 KM AB ZUHAUSE</span></div>
       <div id="radar" class="radar">
         <div class="sweep"></div>
         <div class="cross cross-h"></div><div class="cross cross-v"></div>
         <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div><div class="ring ring-4"><span>50 KM</span></div>
-        <span class="direction north">N</span><span class="direction east">O</span><span class="direction south">S</span><span class="direction west">W</span>
-        <div class="center"><i></i><strong>ROSENHEIM</strong><small>STADTMITTE</small></div>
+        <span class="direction north">W</span><span class="direction east">N</span><span class="direction south">O</span><span class="direction west">S</span>
+        <div class="center"><i></i><strong>ZUHAUSE</strong><small>STANDORT</small></div>
         <div id="aircraft-layer"></div>
       </div>
-      <div class="map-footer"><span>◈ ZENTRUM ROSENHEIM</span><span>KEINE LIVE-DATEN</span></div>
+      <div class="map-footer"><span>◈ ZENTRUM ZUHAUSE</span><span>KEINE LIVE-DATEN</span></div>
     </section>
 
     <aside class="detail-panel" aria-live="polite">

@@ -1,8 +1,8 @@
 {
   "projectName": "Rosenheim Flight Radar",
-  "version": "v0.1-prototype",
+  "version": "v0.2-prototype",
   "center": {
-    "name": "Rosenheim",
+    "name": "Zuhause",
     "latitude": 47.856,
     "longitude": 12.128
   },
