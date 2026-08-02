@@ -1,39 +1,53 @@
-# Rosenheim Flight Radar – v0.2-prototype
+# Rosenheim Flight Radar – v0.3-online-preview
 
 ## Was ist das?
 
-Dies ist ein einfacher, statischer Web-Prototyp für einen späteren Flugtracker auf einem Display am Fenster. Die Radarkarte zeigt den sichtbaren Standortnamen „Zuhause“ und einen Radius von 50 Kilometern. Der Radar ist so ausgerichtet, dass Westen oben liegt.
+Dies ist die erste vollständige Online-Vorschau des Zuhause Flight Radar. Die Website zeigt öffentliche Flugzeugpositionen innerhalb von 50 Kilometern um die ungefähre Rosenheimer Stadtmitte. Sichtbarer Standortname und Mittelpunkt im Radar sind „Zuhause“. Westen liegt oben.
 
-**Wichtig:** Version 0.2 verwendet ausschließlich erfundene, deutlich markierte Testdaten. Es werden keine echten Flugdaten abgerufen und keine Live-API verwendet. Die Koordinaten bezeichnen nur ungefähr die Rosenheimer Stadtmitte; eine genaue Privatadresse ist nicht enthalten.
+## Datenquellen
 
-## Website lokal öffnen
+- ADSB.lol liefert aktuelle Positionen, Höhe, Geschwindigkeit, Richtung und technische Flugzeugangaben.
+- ADSBDB ergänzt nach Möglichkeit Registrierung, Modell, Fluggesellschaft, Start und Ziel.
+- Wenn ADSBDB keine Route kennt, versucht die Anwendung zusätzlich die freie Routensuche von ADSB.lol.
 
-1. ZIP-Datei entpacken.
-2. Den Ordner `rosenheim-flight-radar` öffnen.
-3. Auf `index.html` doppelklicken.
+Die Angaben stammen aus offenen, gemeinschaftlich gepflegten Quellen. Einzelne Informationen können fehlen, verspätet oder falsch sein. Die Anwendung ist kein sicherheitskritisches Luftfahrtinstrument.
 
-Die Seite öffnet sich im normalen Webbrowser. Eine Installation, npm oder ein Build-Schritt sind nicht nötig. Die Flugzeugsymbole können angeklickt werden; rechts erscheinen dann die zugehörigen Testdetails.
+## Live-, Offline- und Demo-Modus
 
-Manche Browser erlauben beim direkten Öffnen über `file://` nicht, dass JavaScript die Datei `config.json` lädt. Deshalb enthält `app.js` dieselben sicheren Standardwerte als Rückfalllösung. Die Website funktioniert dann trotzdem. Über einen späteren lokalen Webserver würde `config.json` normal geladen.
+- **Live-Daten:** Die aktuellen Internetabfragen funktionieren.
+- **Verbindung unterbrochen:** Zuletzt empfangene Live-Daten bleiben sichtbar.
+- **Demo/Testdaten:** Beim ersten Start konnte keine Live-Verbindung aufgebaut werden oder der Browser blockiert den direkten Zugriff.
+
+Testdaten sind immer deutlich gekennzeichnet. Es werden niemals erfundene Werte als Live-Daten ausgegeben.
+
+## Lokal öffnen
+
+Beim einfachen Doppelklick auf `index.html` kann der Browser `config.json` oder Internetabfragen blockieren. Die sicherste lokale Prüfung erfolgt über einen kleinen lokalen Webserver. Für den späteren Alltag ist die Veröffentlichung über GitHub Pages vorgesehen.
 
 ## Enthaltene Dateien
 
-- `index.html` – Grundaufbau und Inhalte der Website
-- `styles.css` – Farben, Radar-Design und responsive Darstellung
-- `app.js` – Testflüge, Klickauswahl, Detailanzeige und laufende Uhr
-- `config.json` – einfache Projekt-, Standort- und Demo-Einstellungen
+- `index.html` – Aufbau der Website
+- `styles.css` – unverändertes Radar-Design und responsive Darstellung
+- `app.js` – Live-Abfrage, Datenverarbeitung, Modellerkennung, Klickauswahl und Demo-Rückfall
+- `config.json` – Standort, Radius, Aktualisierungsintervall und Datenquellen
 - `README.md` – diese Anleitung
 
-## In ein GitHub-Repository hochladen
+## GitHub Pages veröffentlichen
 
-1. Bei GitHub anmelden und über „New repository“ ein neues Repository anlegen.
-2. Einen Namen vergeben, zum Beispiel `rosenheim-flight-radar`.
-3. Im neuen Repository „Add file“ und danach „Upload files“ wählen.
-4. Die fünf entpackten Dateien aus dem Projektordner auswählen und hochladen.
-5. Unten eine kurze Beschreibung eintragen und mit „Commit changes“ bestätigen.
+1. Ein öffentliches GitHub-Repository öffnen oder erstellen.
+2. Diese fünf **entpackten** Dateien in die oberste Ebene des Repositorys hochladen.
+3. In GitHub `Settings` öffnen.
+4. Links `Pages` auswählen.
+5. Unter `Build and deployment` die Quelle `Deploy from a branch` wählen.
+6. Branch `main` und Ordner `/ (root)` auswählen und speichern.
+7. Einige Minuten warten und anschließend den angezeigten GitHub-Pages-Link öffnen.
 
-Die ZIP-Datei selbst sollte nicht einfach als Website hochgeladen werden. GitHub muss die fünf **entpackten** Dateien erhalten. Für GitHub Pages kann anschließend in den Repository-Einstellungen unter „Pages“ die Veröffentlichung vom Hauptzweig aktiviert werden.
+Nicht die ZIP-Datei allein hochladen. GitHub Pages benötigt die fünf entpackten Dateien.
 
-## Spätere Version
+## Datenschutz
 
-In einer späteren Version kann eine echte Flugdaten-API angebunden werden. Dafür werden Internetzugang, ein passender Datenanbieter und wahrscheinlich ein kleiner Server oder ein sicher verwahrter API-Schlüssel nötig. Version 0.1 bereitet nur die Benutzeroberfläche vor.
+Die genaue Privatadresse ist nicht enthalten. Verwendet werden nur ungefähre Koordinaten der Rosenheimer Stadtmitte. Bei einer Veröffentlichung über GitHub Pages sind Quellcode und Website öffentlich sichtbar. Es sind keine Passwörter oder API-Schlüssel hinterlegt.
+
+## Technische Grenze
+
+GitHub Pages stellt ausschließlich statische Dateien bereit. Diese Vorschau fragt die öffentlichen APIs deshalb direkt aus dem Browser ab. Falls ein Anbieter solche Browserzugriffe künftig blockiert, wird in einer späteren Version ein kleiner Proxy-Dienst mit Zwischenspeicherung ergänzt.
