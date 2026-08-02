@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rosenheim Flight Radar – statischer Prototyp mit Testdaten">
+  <title>Rosenheim Flight Radar · Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>ROSENHEIM <span>RADAR</span></h1></div>
+    <div class="demo-badge">DEMO-MODUS · TESTDATEN</div>
+  </header>
+
+  <main class="layout">
+    <section class="radar-panel" aria-label="Stilisierte Radarkarte um Rosenheim">
+      <div class="panel-title"><span>RADARKARTE</span><span>50 KM AB ROSENHEIM</span></div>
+      <div id="radar" class="radar">
+        <div class="sweep"></div>
+        <div class="cross cross-h"></div><div class="cross cross-v"></div>
+        <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div><div class="ring ring-4"><span>50 KM</span></div>
+        <span class="direction north">N</span><span class="direction east">O</span><span class="direction south">S</span><span class="direction west">W</span>
+        <div class="center"><i></i><strong>ROSENHEIM</strong><small>STADTMITTE</small></div>
+        <div id="aircraft-layer"></div>
+      </div>
+      <div class="map-footer"><span>◈ ZENTRUM ROSENHEIM</span><span>KEINE LIVE-DATEN</span></div>
+    </section>
+
+    <aside class="detail-panel" aria-live="polite">
+      <div class="panel-title"><span>FLUGDETAILS</span><span id="detail-index">01 / 04</span></div>
+      <div class="detail-hero">
+        <div><span class="eyebrow">AUSGEWÄHLTER TESTFLUG</span><h2 id="callsign">—</h2><p id="airline">—</p></div>
+        <div class="heading-box"><span>RICHTUNG</span><strong id="heading-main">—</strong></div>
+      </div>
+      <div class="route"><div><span>START</span><strong id="origin-code">—</strong><small id="origin-name">—</small></div><div class="route-line">✈</div><div class="align-right"><span>ZIEL</span><strong id="destination-code">—</strong><small id="destination-name">—</small></div></div>
+      <dl class="details">
+        <div><dt>FLUGZEUGMODELL</dt><dd id="model">—</dd></div>
+        <div><dt>REGISTRIERUNG</dt><dd id="registration">—</dd></div>
+        <div><dt>ENTFERNUNG</dt><dd id="distance">—</dd></div>
+        <div><dt>HÖHE</dt><dd id="altitude">—</dd></div>
+        <div><dt>GESCHWINDIGKEIT</dt><dd id="speed">—</dd></div>
+        <div><dt>FLUGRICHTUNG</dt><dd id="heading">—</dd></div>
+        <div><dt>DATENSTATUS</dt><dd class="accent">TESTDATEN</dd></div>
+        <div><dt>LETZTE AKTUALISIERUNG</dt><dd id="updated">—</dd></div>
+      </dl>
+      <div class="warning"><strong>⚠ DEMO / TESTDATEN</strong><p>Alle dargestellten Flüge und Werte sind erfunden. Es besteht keine Verbindung zu echten Flugverkehrsdaten.</p></div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <div><span>ORTSZEIT</span><strong id="clock">--:--:--</strong></div>
+    <div><span>SICHTBARE FLUGZEUGE</span><strong id="visible-count">4</strong></div>
+    <div><span>RADIUS</span><strong>50 KM</strong></div>
+    <div><span>STATUS</span><strong class="status-dot">DEMO / TESTDATEN</strong></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

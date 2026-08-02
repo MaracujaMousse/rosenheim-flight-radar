@@ -1,0 +1,13 @@
+{
+  "projectName": "Rosenheim Flight Radar",
+  "version": "v0.1-prototype",
+  "center": {
+    "name": "Rosenheim",
+    "latitude": 47.856,
+    "longitude": 12.128
+  },
+  "radiusKm": 50,
+  "futureUpdateIntervalSeconds": 15,
+  "demoMode": true,
+  "accentColor": "#f7d54a"
+}
