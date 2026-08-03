@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zuhause Flight Radar – Online-Prototyp mit öffentlichen Flugdaten">
-  <title>Zuhause Flight Radar</title>
-  <link rel="stylesheet" href="styles.css?v=0.3-cloudflare">
+  <meta name="description" content="Flight Radar – öffentliche Flugdaten im Umkreis von Zuhause">
+  <title>Flight Radar</title>
+  <link rel="stylesheet" href="styles.css?v=0.4-ui">
 </head>
 <body>
   <header class="topbar">
-    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>ZUHAUSE <span>RADAR</span></h1></div>
+    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>FLIGHT <span>RADAR</span></h1></div>
   </header>
 
   <main class="layout">
     <section class="radar-panel" aria-label="Stilisierte Radarkarte um Zuhause">
-      <div class="panel-title"><span>RADARKARTE</span><span>50 KM AB ZUHAUSE</span></div>
+      <div class="panel-title"><span>RADARKARTE</span></div>
       <div id="radar" class="radar">
         <div class="sweep"></div>
         <div class="cross cross-h"></div><div class="cross cross-v"></div>
@@ -43,7 +43,7 @@
         <div><dt>DATENSTATUS</dt><dd id="data-status" class="accent">WIRD GELADEN</dd></div>
         <div><dt>LETZTE AKTUALISIERUNG</dt><dd id="updated">—</dd></div>
       </dl>
-      <div id="warning-box" class="warning"><strong id="warning-title">DATEN WERDEN GELADEN</strong><p id="warning-text">Die Verbindung zu den öffentlichen Datenquellen wird aufgebaut.</p></div>
+      <a id="photo-link" class="photo-link" href="https://www.planespotters.net/photos" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>FLUGZEUGFOTOS</span><strong>FOTOS DIESES FLUGZEUGS ANSEHEN ↗</strong><small>Suche über die Registrierung bei Planespotters.net</small></a>
     </aside>
   </main>
 
@@ -53,6 +53,6 @@
     <div><span>RADIUS</span><strong>50 KM</strong></div>
     <div><span>STATUS</span><strong id="mode-label" class="status-dot">WIRD GELADEN</strong></div>
   </footer>
-  <script src="app.js?v=0.3-cloudflare"></script>
+  <script src="app.js?v=0.4-ui"></script>
 </body>
 </html>

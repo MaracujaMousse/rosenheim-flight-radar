@@ -1,8 +1,10 @@
-# Rosenheim Flight Radar – v0.3-online-preview
+# Flight Radar – v0.4-ui
 
 ## Was ist das?
 
-Dies ist die erste vollständige Online-Vorschau des Zuhause Flight Radar. Die Website zeigt öffentliche Flugzeugpositionen innerhalb von 50 Kilometern um die ungefähre Rosenheimer Stadtmitte. Sichtbarer Standortname und Mittelpunkt im Radar sind „Zuhause“. Westen liegt oben.
+Die Website zeigt öffentliche Flugzeugpositionen innerhalb von 50 Kilometern um die ungefähre Rosenheimer Stadtmitte. Sichtbarer Standortname und Mittelpunkt im Radar sind „Zuhause“. Westen liegt oben.
+
+Bei vorhandener Registrierung führt der Button in den Flugdetails direkt zur passenden Fotogalerie bei Planespotters.net. Die Bilder werden nicht in dieser Website gespeichert, sondern auf der externen Seite geöffnet.
 
 ## Datenquellen
 
@@ -28,7 +30,7 @@ Beim einfachen Doppelklick auf `index.html` kann der Browser `config.json` oder 
 ## Enthaltene Dateien
 
 - `index.html` – Aufbau der Website
-- `styles.css` – unverändertes Radar-Design und responsive Darstellung
+- `styles.css` – Radar-Design und responsive Darstellung
 - `app.js` – Live-Abfrage, Datenverarbeitung, Modellerkennung, Klickauswahl und Demo-Rückfall
 - `config.json` – Standort, Radius, Aktualisierungsintervall und Datenquellen
 - `README.md` – diese Anleitung

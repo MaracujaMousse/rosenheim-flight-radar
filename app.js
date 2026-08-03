@@ -2,7 +2,7 @@
 
 const defaults = {
   projectName: "Rosenheim Flight Radar",
-  version: "v0.3-online-preview",
+  version: "v0.4-ui",
   center: { name: "Zuhause", latitude: 47.856, longitude: 12.128 },
   radiusKm: 50,
   updateIntervalSeconds: 15,
@@ -229,7 +229,9 @@ function renderAircraft() {
     button.dataset.id = flight.id;
     button.style.left = `${position.x}%`;
     button.style.top = `${position.y}%`;
-    button.style.setProperty("--heading", `${(flight.heading + 90) % 360}deg`);
+    // Das Zeichen zeigt in seiner Grundform etwa 45 Grad nach rechts oben.
+    // +45 Grad gleicht es aus und berücksichtigt zugleich: Westen ist oben.
+    button.style.setProperty("--heading", `${(flight.heading + 45) % 360}deg`);
     button.setAttribute("aria-label", `${valueOrFallback(flight.callsign, "Unbekanntes Flugzeug")}, ${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} Kilometer von Zuhause`);
     const plane = document.createElement("span");
     plane.className = "plane"; plane.setAttribute("aria-hidden", "true"); plane.textContent = "✈";
@@ -262,6 +264,7 @@ function selectFlight(id) {
   setText("origin-code", valueOrFallback(flight.originCode, "—")); setText("origin-name", valueOrFallback(flight.originName));
   setText("destination-code", valueOrFallback(flight.destinationCode, "—")); setText("destination-name", valueOrFallback(flight.destinationName));
   setText("model", valueOrFallback(flight.model)); setText("registration", valueOrFallback(flight.registration));
+  updatePhotoLink(flight.registration);
   setText("distance", `${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} km zu Zuhause`);
   setText("altitude", Number.isFinite(flight.altitude) ? `${flight.altitude.toLocaleString("de-DE")} m` : "Nicht verfügbar");
   setText("speed", Number.isFinite(flight.speed) ? `${flight.speed.toLocaleString("de-DE")} km/h` : "Nicht verfügbar");
@@ -275,6 +278,17 @@ function clearDetails() {
   selectedId = null;
   ["callsign","airline","origin-code","origin-name","destination-code","destination-name","model","registration","distance","altitude","speed","heading","heading-main","updated"].forEach(id => setText(id, "—"));
   setText("detail-index", "00 / 00"); setText("data-status", "KEINE FLUGZEUGE");
+  updatePhotoLink(null);
+}
+
+function updatePhotoLink(registration) {
+  const link = byId("photo-link");
+  if (!link) return;
+  const value = String(registration || "").trim().toUpperCase();
+  const available = Boolean(value && value !== "NICHT VERFÜGBAR");
+  link.href = available ? `https://www.planespotters.net/photos/reg/${encodeURIComponent(value)}` : "https://www.planespotters.net/photos";
+  link.setAttribute("aria-disabled", available ? "false" : "true");
+  link.setAttribute("aria-label", available ? `Fotos des Flugzeugs ${value} bei Planespotters.net öffnen` : "Keine Registrierung für die Fotosuche verfügbar");
 }
 
 function headingLabel(degrees) {
@@ -288,9 +302,6 @@ function setMode(mode, message) {
   setText("mode-label", live ? "LIVE-DATEN" : mode === "offline" ? "VERBINDUNG UNTERBROCHEN" : "DEMO / TESTDATEN");
   setText("map-data-label", live ? "ÖFFENTLICHE LIVE-DATEN" : mode === "offline" ? "LETZTER DATENSTAND" : "KEINE LIVE-DATEN");
   setText("selection-label", live ? "AUSGEWÄHLTES FLUGZEUG" : mode === "offline" ? "AUSGEWÄHLTES FLUGZEUG" : "AUSGEWÄHLTER TESTFLUG");
-  setText("warning-title", live ? "● LIVE-MODUS" : mode === "offline" ? "⚠ VERBINDUNG UNTERBROCHEN" : "⚠ DEMO / TESTDATEN");
-  setText("warning-text", message);
-  byId("warning-box").classList.toggle("live", live);
 }
 
 async function refreshLiveData() {
