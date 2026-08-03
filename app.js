@@ -8,8 +8,7 @@ const defaults = {
   updateIntervalSeconds: 15,
   demoMode: false,
   accentColor: "#f7d54a",
-  liveApi: "https://api.adsb.lol/v2/point",
-  detailsApi: "https://api.adsbdb.com/v0"
+  proxyApi: "HIER-CLOUDFLARE-WORKER-URL-EINTRAGEN"
 };
 
 const demoFlights = [
@@ -106,7 +105,7 @@ async function enrichAircraft(base) {
 
   if (/^[0-9a-f]{6}$/i.test(base.hex)) {
     try {
-      const data = await fetchJson(`${config.detailsApi}/aircraft/${encodeURIComponent(base.hex)}`);
+      const data = await fetchJson(`${config.proxyApi}/aircraft/${encodeURIComponent(base.hex)}`);
       const aircraft = data?.response?.aircraft;
       if (aircraft) {
         result.registration = aircraft.registration || result.registration;
@@ -117,7 +116,7 @@ async function enrichAircraft(base) {
 
   if (base.callsign) {
     try {
-      const data = await fetchJson(`${config.detailsApi}/callsign/${encodeURIComponent(base.callsign)}`);
+      const data = await fetchJson(`${config.proxyApi}/callsign/${encodeURIComponent(base.callsign)}`);
       const route = data?.response?.flightroute;
       if (route) {
         result.origin = route.origin || null;
@@ -129,7 +128,7 @@ async function enrichAircraft(base) {
 
     if (!result.origin || !result.destination) {
       try {
-        const data = await fetchJson("https://api.adsb.lol/api/0/routeset/", {
+        const data = await fetchJson(`${config.proxyApi}/routeset`, {
           method:"POST",
           headers:{ Accept:"application/json", "Content-Type":"application/json" },
           body:JSON.stringify({ planes:[{ callsign:base.callsign, lat:base.latitude, lng:base.longitude }] })
@@ -148,7 +147,7 @@ async function enrichAircraft(base) {
       const airlineCode = base.callsign.match(/^([A-Za-z]{3})/)?.[1]?.toUpperCase();
       if (airlineCode) {
         try {
-          const data = await fetchJson(`${config.detailsApi}/airline/${encodeURIComponent(airlineCode)}`);
+          const data = await fetchJson(`${config.proxyApi}/airline/${encodeURIComponent(airlineCode)}`);
           const airlines = data?.response?.airline || data?.response?.airlines;
           const first = Array.isArray(airlines) ? airlines[0] : airlines;
           result.airline = first?.name || result.airline;
@@ -186,8 +185,11 @@ function normalizeLiveAircraft(item) {
 function firstNumber(...values) { return values.find(value => Number.isFinite(value)); }
 
 async function fetchLiveFlights() {
+  if (!/^https:\/\/.+/.test(config.proxyApi) || config.proxyApi.includes("HIER-")) {
+    throw new Error("Cloudflare Worker URL fehlt in config.json");
+  }
   const radiusNm = Math.ceil(config.radiusKm / 1.852);
-  const url = `${config.liveApi}/${config.center.latitude}/${config.center.longitude}/${radiusNm}`;
+  const url = `${config.proxyApi}/live?lat=${encodeURIComponent(config.center.latitude)}&lon=${encodeURIComponent(config.center.longitude)}&radius=${radiusNm}`;
   const data = await fetchJson(url);
   const baseFlights = (Array.isArray(data.ac) ? data.ac : []).map(normalizeLiveAircraft).filter(Boolean);
   const enriched = await Promise.all(baseFlights.map(async flight => {
@@ -284,6 +286,8 @@ function setMode(mode, message) {
   currentMode = mode;
   const live = mode === "live";
   setText("mode-label", live ? "LIVE-DATEN" : mode === "offline" ? "VERBINDUNG UNTERBROCHEN" : "DEMO / TESTDATEN");
+  setText("map-data-label", live ? "ÖFFENTLICHE LIVE-DATEN" : mode === "offline" ? "LETZTER DATENSTAND" : "KEINE LIVE-DATEN");
+  setText("selection-label", live ? "AUSGEWÄHLTES FLUGZEUG" : mode === "offline" ? "AUSGEWÄHLTES FLUGZEUG" : "AUSGEWÄHLTER TESTFLUG");
   setText("warning-title", live ? "● LIVE-MODUS" : mode === "offline" ? "⚠ VERBINDUNG UNTERBROCHEN" : "⚠ DEMO / TESTDATEN");
   setText("warning-text", message);
   byId("warning-box").classList.toggle("live", live);

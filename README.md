@@ -9,6 +9,7 @@ Dies ist die erste vollständige Online-Vorschau des Zuhause Flight Radar. Die W
 - ADSB.lol liefert aktuelle Positionen, Höhe, Geschwindigkeit, Richtung und technische Flugzeugangaben.
 - ADSBDB ergänzt nach Möglichkeit Registrierung, Modell, Fluggesellschaft, Start und Ziel.
 - Wenn ADSBDB keine Route kennt, versucht die Anwendung zusätzlich die freie Routensuche von ADSB.lol.
+- Alle Browserabfragen laufen über einen eigenen Cloudflare Worker, damit sie nicht durch CORS blockiert werden.
 
 Die Angaben stammen aus offenen, gemeinschaftlich gepflegten Quellen. Einzelne Informationen können fehlen, verspätet oder falsch sein. Die Anwendung ist kein sicherheitskritisches Luftfahrtinstrument.
 
@@ -32,6 +33,16 @@ Beim einfachen Doppelklick auf `index.html` kann der Browser `config.json` oder 
 - `config.json` – Standort, Radius, Aktualisierungsintervall und Datenquellen
 - `README.md` – diese Anleitung
 
+## Vor der GitHub-Veröffentlichung
+
+Zuerst den Cloudflare Worker aus dem separaten Worker-Paket bereitstellen. Danach dessen vollständige HTTPS-Adresse in `config.json` eintragen:
+
+```json
+"proxyApi": "https://rosenheim-flight-radar-api.DEIN-NAME.workers.dev"
+```
+
+Keinen Schrägstrich `/` an das Ende setzen. Erst danach die Website-Dateien zu GitHub hochladen.
+
 ## GitHub Pages veröffentlichen
 
 1. Ein öffentliches GitHub-Repository öffnen oder erstellen.
@@ -50,4 +61,4 @@ Die genaue Privatadresse ist nicht enthalten. Verwendet werden nur ungefähre Ko
 
 ## Technische Grenze
 
-GitHub Pages stellt ausschließlich statische Dateien bereit. Diese Vorschau fragt die öffentlichen APIs deshalb direkt aus dem Browser ab. Falls ein Anbieter solche Browserzugriffe künftig blockiert, wird in einer späteren Version ein kleiner Proxy-Dienst mit Zwischenspeicherung ergänzt.
+GitHub Pages stellt ausschließlich statische Dateien bereit. Der Cloudflare Worker übernimmt deshalb die serverseitigen API-Abfragen, CORS-Freigabe und Zwischenspeicherung.

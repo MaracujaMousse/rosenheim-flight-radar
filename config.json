@@ -1,6 +1,6 @@
 {
   "projectName": "Rosenheim Flight Radar",
-  "version": "v0.3-online-preview",
+  "version": "v0.3-cloudflare",
   "center": {
     "name": "Zuhause",
     "latitude": 47.856,
@@ -10,6 +10,5 @@
   "updateIntervalSeconds": 15,
   "demoMode": false,
   "accentColor": "#f7d54a",
-  "liveApi": "https://api.adsb.lol/v2/point",
-  "detailsApi": "https://api.adsbdb.com/v0"
+  "proxyApi": "https://mute-thunder-2975rosenheim-flight-radar-api.marko-simic.workers.dev/"
 }
