@@ -2,8 +2,8 @@
 
 const defaults = {
   projectName: "Rosenheim Flight Radar",
-  version: "v0.4.1",
-  center: { name: "Zuhause", latitude: 47.856, longitude: 12.128 },
+  version: "v0.5-location",
+  center: { name: "Mein Standort", latitude: 47.856, longitude: 12.128 },
   radiusKm: 50,
   updateIntervalSeconds: 15,
   demoMode: false,
@@ -23,6 +23,8 @@ let flights = [];
 let selectedId = null;
 let currentMode = "loading";
 let hasReceivedLiveData = false;
+let mapOrientation = 270;
+let standardCenter = { ...defaults.center };
 const enrichmentCache = new Map();
 const byId = id => document.getElementById(id);
 const setText = (id, value) => { const element = byId(id); if (element) element.textContent = value; };
@@ -33,7 +35,22 @@ async function loadConfig() {
     const response = await fetch("config.json", { cache: "no-store" });
     if (response.ok) config = mergeConfig(defaults, await response.json());
   } catch (_) { config = defaults; }
+  standardCenter = { ...config.center, name:"Mein Standort" };
+  restoreLocalPreferences();
   document.documentElement.style.setProperty("--accent", config.accentColor || defaults.accentColor);
+}
+
+function restoreLocalPreferences() {
+  try {
+    const savedOrientationRaw = localStorage.getItem("flightRadar.orientation");
+    const savedOrientation = Number(savedOrientationRaw);
+    if (savedOrientationRaw !== null && Number.isFinite(savedOrientation) && savedOrientation % 45 === 0) mapOrientation = ((savedOrientation % 360) + 360) % 360;
+    const savedCenter = JSON.parse(localStorage.getItem("flightRadar.center") || "null");
+    if (Number.isFinite(savedCenter?.latitude) && Number.isFinite(savedCenter?.longitude)) {
+      config.center = { name:"Mein Standort", latitude:savedCenter.latitude, longitude:savedCenter.longitude };
+      setText("location-message", "AKTUELLER STANDORT LOKAL GESPEICHERT");
+    }
+  } catch (_) { /* Browser-Speicherung ist optional */ }
 }
 
 function mergeConfig(base, custom) {
@@ -212,7 +229,7 @@ async function fetchLiveFlights() {
 function positionForRadar(flight) {
   if (Number.isFinite(flight.bearing)) {
     const radius = Math.min(flight.distance / config.radiusKm, 1) * 42;
-    const angle = toRadians(flight.bearing);
+    const angle = toRadians(flight.bearing - mapOrientation - 90);
     return { x:50 + Math.cos(angle) * radius, y:50 + Math.sin(angle) * radius };
   }
   return { x:50, y:50 };
@@ -229,10 +246,9 @@ function renderAircraft() {
     button.dataset.id = flight.id;
     button.style.left = `${position.x}%`;
     button.style.top = `${position.y}%`;
-    // Das Zeichen zeigt in seiner Grundform etwa 45 Grad nach rechts oben.
-    // +45 Grad gleicht es aus und berücksichtigt zugleich: Westen ist oben.
-    button.style.setProperty("--heading", `${(flight.heading + 45) % 360}deg`);
-    button.setAttribute("aria-label", `${valueOrFallback(flight.callsign, "Unbekanntes Flugzeug")}, ${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} Kilometer von Zuhause`);
+    // Die tatsächliche Flugrichtung wird gegen die gewählte Kartendrehung gerechnet.
+    button.style.setProperty("--heading", `${(flight.heading - mapOrientation - 45 + 720) % 360}deg`);
+    button.setAttribute("aria-label", `${valueOrFallback(flight.callsign, "Unbekanntes Flugzeug")}, ${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} Kilometer von Mein Standort`);
     const plane = document.createElement("span");
     plane.className = "plane"; plane.setAttribute("aria-hidden", "true"); plane.textContent = "✈";
     const label = document.createElement("span");
@@ -267,7 +283,7 @@ function selectFlight(id) {
   updateAirportLink("destination-link", flight.destinationCode, flight.destinationName);
   setText("model", valueOrFallback(flight.model)); setText("registration", valueOrFallback(flight.registration));
   updatePhotoLink(flight.registration);
-  setText("distance", `${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} km zu Zuhause`);
+  setText("distance", `${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} km zu Mein Standort`);
   setText("altitude", Number.isFinite(flight.altitude) ? `${flight.altitude.toLocaleString("de-DE")} m` : "Nicht verfügbar");
   setText("speed", Number.isFinite(flight.speed) ? `${flight.speed.toLocaleString("de-DE")} km/h` : "Nicht verfügbar");
   const direction = `${Math.round(flight.heading)}° ${headingLabel(flight.heading)}`;
@@ -312,6 +328,62 @@ function headingLabel(degrees) {
   return labels[Math.round(degrees / 45) % 8];
 }
 
+function updateOrientationDisplay() {
+  setText("orientation-label", `${headingLabel(mapOrientation)} OBEN`);
+  setText("direction-top", headingLabel(mapOrientation));
+  setText("direction-right", headingLabel((mapOrientation + 90) % 360));
+  setText("direction-bottom", headingLabel((mapOrientation + 180) % 360));
+  setText("direction-left", headingLabel((mapOrientation + 270) % 360));
+}
+
+function rotateMap(step) {
+  mapOrientation = (mapOrientation + step + 360) % 360;
+  try { localStorage.setItem("flightRadar.orientation", String(mapOrientation)); } catch (_) { /* optional */ }
+  updateOrientationDisplay();
+  renderAircraft();
+}
+
+async function applyCenter(center, message) {
+  config.center = { name:"Mein Standort", latitude:center.latitude, longitude:center.longitude };
+  enrichmentCache.clear();
+  selectedId = null;
+  setText("location-message", message);
+  await refreshLiveData();
+}
+
+function useCurrentLocation() {
+  const button = byId("use-location");
+  if (!navigator.geolocation) {
+    setText("location-message", "STANDORTFUNKTION WIRD VON DIESEM BROWSER NICHT UNTERSTÜTZT");
+    return;
+  }
+  button.disabled = true;
+  setText("location-message", "STANDORT WIRD ERMITTELT …");
+  navigator.geolocation.getCurrentPosition(async position => {
+    const center = { latitude:position.coords.latitude, longitude:position.coords.longitude };
+    try { localStorage.setItem("flightRadar.center", JSON.stringify(center)); } catch (_) { /* optional */ }
+    await applyCenter(center, "AKTUELLER STANDORT AKTIV · NUR LOKAL GESPEICHERT");
+    button.disabled = false;
+  }, error => {
+    const messages = { 1:"STANDORTFREIGABE WURDE ABGELEHNT", 2:"STANDORT IST MOMENTAN NICHT VERFÜGBAR", 3:"STANDORTABFRAGE HAT ZU LANGE GEDAUERT" };
+    setText("location-message", messages[error.code] || "STANDORT KONNTE NICHT ERMITTELT WERDEN");
+    button.disabled = false;
+  }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
+}
+
+async function resetLocation() {
+  try { localStorage.removeItem("flightRadar.center"); } catch (_) { /* optional */ }
+  await applyCenter(standardCenter, "STANDARDSTANDORT AKTIV");
+}
+
+function bindControls() {
+  byId("rotate-left").addEventListener("click", () => rotateMap(-45));
+  byId("rotate-right").addEventListener("click", () => rotateMap(45));
+  byId("use-location").addEventListener("click", useCurrentLocation);
+  byId("reset-location").addEventListener("click", resetLocation);
+  updateOrientationDisplay();
+}
+
 function setMode(mode, message) {
   currentMode = mode;
   const live = mode === "live";
@@ -346,6 +418,7 @@ function updateClock() { setText("clock", `${formatTime()} UHR`); }
 
 async function init() {
   await loadConfig();
+  bindControls();
   updateClock(); setInterval(updateClock, 1000);
   setMode("demo", "Live-Daten werden geladen …");
   await refreshLiveData();

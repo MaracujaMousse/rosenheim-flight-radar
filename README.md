@@ -1,8 +1,12 @@
-# Flight Radar – v0.4.1
+# Flight Radar – v0.5-location
 
 ## Was ist das?
 
-Die Website zeigt öffentliche Flugzeugpositionen innerhalb von 50 Kilometern um die ungefähre Rosenheimer Stadtmitte. Sichtbarer Standortname und Mittelpunkt im Radar sind „Zuhause“. Westen liegt oben.
+Die Website zeigt öffentliche Flugzeugpositionen innerhalb von 50 Kilometern um „Mein Standort“. Als Standard werden weiterhin nur ungefähre Koordinaten der Rosenheimer Stadtmitte verwendet. Westen liegt beim ersten Öffnen oben.
+
+Mit „Aktuellen Standort verwenden“ kann der Browser nach ausdrücklicher Freigabe den Gerätestandort als Radarzentrum übernehmen. Die Koordinaten werden nur lokal im Browser gespeichert und für die Flugzeugabfrage an den eigenen Cloudflare Worker sowie ADSB.lol übertragen. GitHub speichert den individuellen Standort nicht. „Standardstandort“ entfernt die lokale Auswahl wieder.
+
+Die Pfeiltasten drehen die Radarkarte in Schritten von 45 Grad. Positionen, Himmelsrichtungen und Flugzeugsymbole werden gemeinsam angepasst. Die Ausrichtung wird lokal im Browser gespeichert.
 
 Bei vorhandener Registrierung führt der Button in den Flugdetails direkt zur passenden Fotogalerie bei Planespotters.net. Die Bilder werden nicht in dieser Website gespeichert, sondern auf der externen Seite geöffnet.
 

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Flight Radar – öffentliche Flugdaten im Umkreis von Zuhause">
+  <meta name="description" content="Flight Radar – öffentliche Flugdaten im Umkreis von Mein Standort">
   <title>Flight Radar</title>
-  <link rel="stylesheet" href="styles.css?v=0.4.1">
+  <link rel="stylesheet" href="styles.css?v=0.5-location">
 </head>
 <body>
   <header class="topbar">
@@ -13,17 +13,22 @@
   </header>
 
   <main class="layout">
-    <section class="radar-panel" aria-label="Stilisierte Radarkarte um Zuhause">
+    <section class="radar-panel" aria-label="Stilisierte Radarkarte um Mein Standort">
       <div class="panel-title"><span>RADARKARTE</span></div>
       <div id="radar" class="radar">
         <div class="sweep"></div>
         <div class="cross cross-h"></div><div class="cross cross-v"></div>
         <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div><div class="ring ring-4"><span>50 KM</span></div>
-        <span class="direction north">W</span><span class="direction east">N</span><span class="direction south">O</span><span class="direction west">S</span>
-        <div class="center"><i></i><strong>ZUHAUSE</strong><small>STANDORT</small></div>
+        <span id="direction-top" class="direction north">W</span><span id="direction-right" class="direction east">N</span><span id="direction-bottom" class="direction south">O</span><span id="direction-left" class="direction west">S</span>
+        <div class="center"><i></i><strong>MEIN STANDORT</strong><small>RADARZENTRUM</small></div>
         <div id="aircraft-layer"></div>
       </div>
-      <div class="map-footer"><span>◈ ZENTRUM ZUHAUSE</span><span id="map-data-label">KEINE LIVE-DATEN</span></div>
+      <div class="radar-controls">
+        <div class="location-controls"><button id="use-location" type="button">AKTUELLEN STANDORT VERWENDEN</button><button id="reset-location" type="button">STANDARDSTANDORT</button></div>
+        <div class="orientation-controls" aria-label="Ausrichtung der Radarkarte"><button id="rotate-left" type="button" aria-label="Radarkarte nach links drehen">◀</button><span>AUSRICHTUNG: <strong id="orientation-label">W OBEN</strong></span><button id="rotate-right" type="button" aria-label="Radarkarte nach rechts drehen">▶</button></div>
+        <p id="location-message" role="status">STANDARDSTANDORT AKTIV</p>
+      </div>
+      <div class="map-footer"><span>◈ ZENTRUM MEIN STANDORT</span><span id="map-data-label">KEINE LIVE-DATEN</span></div>
     </section>
 
     <aside class="detail-panel" aria-live="polite">
@@ -53,6 +58,6 @@
     <div><span>RADIUS</span><strong>50 KM</strong></div>
     <div><span>STATUS</span><strong id="mode-label" class="status-dot">WIRD GELADEN</strong></div>
   </footer>
-  <script src="app.js?v=0.4.1"></script>
+  <script src="app.js?v=0.5-location"></script>
 </body>
 </html>
