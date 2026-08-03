@@ -2,7 +2,7 @@
 
 const defaults = {
   projectName: "Rosenheim Flight Radar",
-  version: "v0.4-ui",
+  version: "v0.4.1",
   center: { name: "Zuhause", latitude: 47.856, longitude: 12.128 },
   radiusKm: 50,
   updateIntervalSeconds: 15,
@@ -263,6 +263,8 @@ function selectFlight(id) {
   setText("airline", valueOrFallback(flight.airline));
   setText("origin-code", valueOrFallback(flight.originCode, "—")); setText("origin-name", valueOrFallback(flight.originName));
   setText("destination-code", valueOrFallback(flight.destinationCode, "—")); setText("destination-name", valueOrFallback(flight.destinationName));
+  updateAirportLink("origin-link", flight.originCode, flight.originName);
+  updateAirportLink("destination-link", flight.destinationCode, flight.destinationName);
   setText("model", valueOrFallback(flight.model)); setText("registration", valueOrFallback(flight.registration));
   updatePhotoLink(flight.registration);
   setText("distance", `${flight.distance.toLocaleString("de-DE", { maximumFractionDigits:1 })} km zu Zuhause`);
@@ -278,7 +280,21 @@ function clearDetails() {
   selectedId = null;
   ["callsign","airline","origin-code","origin-name","destination-code","destination-name","model","registration","distance","altitude","speed","heading","heading-main","updated"].forEach(id => setText(id, "—"));
   setText("detail-index", "00 / 00"); setText("data-status", "KEINE FLUGZEUGE");
+  updateAirportLink("origin-link", null, null);
+  updateAirportLink("destination-link", null, null);
   updatePhotoLink(null);
+}
+
+function updateAirportLink(id, code, name) {
+  const link = byId(id);
+  if (!link) return;
+  const airportCode = String(code || "").trim().toUpperCase();
+  const airportName = String(name || "").trim();
+  const available = Boolean((airportCode && airportCode !== "—") || (airportName && airportName !== "Nicht verfügbar"));
+  const query = [airportCode, airportName, "Flughafen"].filter(Boolean).join(" ");
+  link.href = available ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "#";
+  link.setAttribute("aria-disabled", available ? "false" : "true");
+  link.setAttribute("aria-label", available ? `${query} in Google Maps öffnen` : "Flughafen nicht verfügbar");
 }
 
 function updatePhotoLink(registration) {

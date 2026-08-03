@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Flight Radar – öffentliche Flugdaten im Umkreis von Zuhause">
   <title>Flight Radar</title>
-  <link rel="stylesheet" href="styles.css?v=0.4-ui">
+  <link rel="stylesheet" href="styles.css?v=0.4.1">
 </head>
 <body>
   <header class="topbar">
-    <div><span class="eyebrow">FLIGHT MONITOR</span><h1>FLIGHT <span>RADAR</span></h1></div>
+    <div><h1>FLIGHT <span>RADAR</span></h1></div>
   </header>
 
   <main class="layout">
@@ -32,7 +32,7 @@
         <div><span class="eyebrow" id="selection-label">AUSGEWÄHLTER TESTFLUG</span><h2 id="callsign">—</h2><p id="airline">—</p></div>
         <div class="heading-box"><span>RICHTUNG</span><strong id="heading-main">—</strong></div>
       </div>
-      <div class="route"><div><span>START</span><strong id="origin-code">—</strong><small id="origin-name">—</small></div><div class="route-line">✈</div><div class="align-right"><span>ZIEL</span><strong id="destination-code">—</strong><small id="destination-name">—</small></div></div>
+      <div class="route"><a id="origin-link" class="airport-link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>START ↗</span><strong id="origin-code">—</strong><small id="origin-name">—</small></a><div class="route-line">✈</div><a id="destination-link" class="airport-link align-right" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true"><span>ZIEL ↗</span><strong id="destination-code">—</strong><small id="destination-name">—</small></a></div>
       <dl class="details">
         <div><dt>FLUGZEUGMODELL</dt><dd id="model">—</dd></div>
         <div><dt>REGISTRIERUNG</dt><dd id="registration">—</dd></div>
@@ -53,6 +53,6 @@
     <div><span>RADIUS</span><strong>50 KM</strong></div>
     <div><span>STATUS</span><strong id="mode-label" class="status-dot">WIRD GELADEN</strong></div>
   </footer>
-  <script src="app.js?v=0.4-ui"></script>
+  <script src="app.js?v=0.4.1"></script>
 </body>
 </html>
