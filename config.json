@@ -10,5 +10,5 @@
   "updateIntervalSeconds": 15,
   "demoMode": false,
   "accentColor": "#f7d54a",
-  "proxyApi": "https://mute-thunder-2975rosenheim-flight-radar-api.marko-simic.workers.dev/"
+  "proxyApi": "https://mute-thunder-2975rosenheim-flight-radar-api.marko-simic.workers.dev"
 }
